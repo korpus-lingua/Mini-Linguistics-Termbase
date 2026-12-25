@@ -2,112 +2,107 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Malay-English Linguistic Terminology Database">
-    <title>LINGUA | Mini Linguistics Termbase</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pangkalan Istilah Linguistik Bahasa Melayu dan Bahasa Inggeris">
+<title>LINGUA | Pangkalan Istilah Linguistik</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="app-container">
+<div class="app-container">
 
-        <aside class="sidebar">
-            <div class="brand">
-                <h1>LINGUA<span>.</span></h1>
-                <p>MINI LINGUISTICS TERMBASE</p>
-            </div>
+<aside class="sidebar">
+  <div class="brand">
+    <h1>LINGUA<span>.</span></h1>
+    <p>PANGKALAN ISTILAH MINI</p>
+  </div>
 
-            <nav>
-                <a href="#dashboard" class="active">Dashboard</a>
-                <a href="#dictionary">Termbase</a>
-                <a href="#about">About LINGUA</a>
-            </nav>
+  <nav>
+    <a href="#dashboard" class="active">Papan Pemuka</a>
+    <a href="#dictionary">Pangkalan Istilah</a>
+    <a href="#about">Mengenai LINGUA</a>
+  </nav>
 
-            <div class="sidebar-footer">
-                <p>Malay ↔ English</p>
-                <small>Linguistic Database</small>
-            </div>
-        </aside>
+  <div class="sidebar-footer">
+    <p>Bahasa Melayu ↔ Bahasa Inggeris</p>
+    <small>Pangkalan Data Linguistik</small>
+  </div>
+</aside>
 
-        <main class="main-content">
+<main class="main-content">
 
-            <header class="topbar">
-                <div>
-                    <p class="eyebrow">LINGUISTICS KNOWLEDGE BASE</p>
-                    <h2>Terminology Explorer</h2>
-                </div>
-                <span class="language-tag">BM — EN</span>
-            </header>
+<header class="topbar">
+  <div>
+    <p class="eyebrow">PANGKALAN ILMU LINGUISTIK</p>
+    <h2>Peneroka Istilah</h2>
+  </div>
+  <span class="language-tag">BM — BI</span>
+</header>
 
-            <section id="dashboard" class="welcome-section">
-                <p class="gold-text">WELCOME TO LINGUA</p>
-                <h1>Explore the Language<br>
-                    of <span>Linguistics.</span>
-                </h1>
-                <p class="welcome-description">
-                    A bilingual terminology database for
-                    Malay and English linguistic terms.
-                </p>
-            </section>
+<section id="dashboard" class="welcome-section">
+  <p class="gold-text">SELAMAT DATANG KE LINGUA</p>
+  <h1>Terokai Dunia<br><span>Linguistik.</span></h1>
+  <p class="welcome-description">
+    Pangkalan data istilah linguistik dwibahasa
+    Bahasa Melayu dan Bahasa Inggeris.
+  </p>
+</section>
 
-            <section class="stats">
-                <div class="stat-card">
-                    <p>TOTAL TERMS</p>
-                    <h2 id="totalTerms">100</h2>
-                    <small>Terminology collection</small>
-                </div>
+<section class="stats">
+  <div class="stat-card">
+    <p>JUMLAH ISTILAH</p>
+    <h2 id="totalTerms">100</h2>
+    <small>Koleksi istilah linguistik</small>
+  </div>
 
-                <div class="stat-card">
-                    <p>LANGUAGES</p>
-                    <h2>02</h2>
-                    <small>Malay & English</small>
-                </div>
+  <div class="stat-card">
+    <p>BAHASA</p>
+    <h2>02</h2>
+    <small>Melayu dan Inggeris</small>
+  </div>
 
-                <div class="stat-card">
-                    <p>ALPHABET</p>
-                    <h2> A – Z </h2>
-                    <small>Alphabetical index</small>
-                </div>
-            </section>
+  <div class="stat-card">
+    <p>ABJAD</p>
+    <h2>A – Z</h2>
+    <small>Indeks mengikut abjad</small>
+  </div>
+</section>
 
-            <section id="dictionary" class="dictionary-section">
-                <div class="section-heading">
-                    <div>
-                        <p class="eyebrow">TERMINOLOGY COLLECTION</p>
-                        <h2>Explore Terminology</h2>
-                    </div>
-                </div>
-
-                <div class="search-box">
-                    <input
-                        type="search"
-                        id="searchInput"
-                        placeholder="Cari istilah BM atau English..."
-                    >
-                    <span>⌕</span>
-                </div>
-
-                <div class="alphabet-filter" id="alphabetFilter">
-                    <button class="letter active" data-letter="ALL">ALL</button>
-                </div>
-
-                <div id="termList" class="term-list">
-                    <p>Loading terminology...</p>
-                </div>
-            </section>
-
-            <footer id="about">
-                <h2>LINGUA<span>.</span></h2>
-                <p>Mini Linguistics Termbase</p>
-                <small>Malay – English Linguistic Database</small>
-            </footer>
-
-        </main>
+<section id="dictionary" class="dictionary-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">KOLEKSI ISTILAH</p>
+      <h2>Terokai Istilah</h2>
     </div>
+  </div>
 
-    <script src="data.js"></script>
-    <script src="script.js"></script>
+  <div class="search-box">
+    <input type="search" id="searchInput"
+      placeholder="Cari istilah Bahasa Melayu atau Inggeris...">
+    <span>⌕</span>
+  </div>
+
+  <div class="alphabet-filter" id="alphabetFilter">
+    <button class="letter active" data-letter="ALL">SEMUA</button>
+  </div>
+
+  <div id="termList" class="term-list">
+    <p>Sedang memuatkan istilah...</p>
+  </div>
+</section>
+
+<footer id="about">
+  <h2>LINGUA<span>.</span></h2>
+  <p>Pangkalan Istilah Mini Linguistik</p>
+  <small>Pangkalan Data Linguistik Bahasa Melayu – Bahasa Inggeris</small>
+</footer>
+
+</main>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
