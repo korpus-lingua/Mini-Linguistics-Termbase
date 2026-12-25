@@ -397,3 +397,87 @@ footer small {
         font-size: 9px;
     }
 }
+
+/* TERM DETAILS MODAL */
+.term-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 45, 70, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: #ffffff;
+  width: 100%;
+  max-width: 650px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(30, 55, 85, 0.2);
+  position: relative;
+}
+
+.modal-content h2 {
+  color: #24466f;
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.modal-content h4 {
+  color: #5b84b1;
+  margin: 22px 0 8px;
+}
+
+.modal-content p {
+  color: #34445a;
+  line-height: 1.7;
+}
+
+.modal-content hr {
+  border: 0;
+  border-top: 1px solid #dce6f2;
+  margin: 22px 0;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  border: none;
+  background: #eaf2fc;
+  color: #24466f;
+  font-size: 28px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: #dce9f8;
+}
+
+.term-card {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.term-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(50, 80, 115, 0.12);
+}
+
+@media (max-width: 600px) {
+  .modal-content {
+    padding: 25px 20px;
+  }
+
+  .modal-content h2 {
+    font-size: 23px;
+  }
+}
