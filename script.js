@@ -15,7 +15,6 @@ totalTerms.textContent = terms.length;
   button.className = "letter";
   button.textContent = letter;
   button.dataset.letter = letter;
-
   alphabetFilter.appendChild(button);
 });
 
@@ -30,7 +29,7 @@ function displayTerms() {
       term.definition,
       term.context,
       term.example
-    ].some(value => value.toLowerCase().includes(keyword));
+    ].some(value => String(value).toLowerCase().includes(keyword));
 
     const matchesLetter =
       activeLetter === "ALL" ||
@@ -75,7 +74,8 @@ function showDetails(term) {
   modal.innerHTML = `
     <div class="modal-content">
       <button class="modal-close" aria-label="Tutup">&times;</button>
-      <p class="eyebrow">LINGUISTIC TERMINOLOGY</p>
+
+      <p class="eyebrow">ISTILAH LINGUISTIK</p>
       <h2>${escapeHTML(term.target)}</h2>
       <p class="english">${escapeHTML(term.source)}</p>
 
@@ -103,7 +103,7 @@ function showDetails(term) {
   });
 }
 
-// Elakkan kandungan istilah dibaca sebagai HTML
+// Lindungi paparan daripada kandungan HTML
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, character => ({
     "&": "&amp;",
