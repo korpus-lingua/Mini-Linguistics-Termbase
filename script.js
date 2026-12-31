@@ -6,10 +6,9 @@ const totalTerms = document.getElementById("totalTerms");
 
 let activeLetter = "ALL";
 
-// Paparkan jumlah istilah
 totalTerms.textContent = terms.length;
 
-// Bina butang abjad A hingga Z
+// Bina butang abjad
 "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(letter => {
   const button = document.createElement("button");
   button.className = "letter";
@@ -18,18 +17,48 @@ totalTerms.textContent = terms.length;
   alphabetFilter.appendChild(button);
 });
 
+// Lindungi kandungan HTML
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+// Paparkan Bahasa Melayu dan terjemahan Inggeris
+function bilingualText(malay, english) {
+  return `
+    <p>${escapeHTML(malay)}</p>
+    <p class="translation-en">
+      ${escapeHTML(english || "English translation unavailable.")}
+    </p>
+  `;
+}
+
 // Paparkan senarai istilah
 function displayTerms() {
   const keyword = searchInput.value.toLowerCase().trim();
 
   const filteredTerms = terms.filter(term => {
-    const matchesSearch = [
+    const translation = englishTranslations[term.id] || {};
+
+    const searchable = [
       term.source,
       term.target,
       term.definition,
       term.context,
-      term.example
-    ].some(value => String(value).toLowerCase().includes(keyword));
+      term.example,
+      translation.definition,
+      translation.context,
+      translation.example
+    ];
+
+    const matchesSearch = searchable.some(value =>
+      String(value || "").toLowerCase().includes(keyword)
+    );
 
     const matchesLetter =
       activeLetter === "ALL" ||
@@ -47,13 +76,17 @@ function displayTerms() {
   }
 
   filteredTerms.forEach(term => {
+    const translation = englishTranslations[term.id] || {};
+
     const card = document.createElement("div");
     card.className = "term-card";
 
     card.innerHTML = `
       <h3>${escapeHTML(term.target)}</h3>
       <p class="english">${escapeHTML(term.source)}</p>
-      <p>${escapeHTML(term.definition)}</p>
+
+      ${bilingualText(term.definition, translation.definition)}
+
       <small>Klik untuk melihat maklumat lanjut →</small>
     `;
 
@@ -67,28 +100,35 @@ function showDetails(term) {
   const oldModal = document.getElementById("termModal");
   if (oldModal) oldModal.remove();
 
+  const translation = englishTranslations[term.id] || {};
+
   const modal = document.createElement("div");
   modal.id = "termModal";
   modal.className = "term-modal";
 
   modal.innerHTML = `
     <div class="modal-content">
-      <button class="modal-close" aria-label="Tutup">&times;</button>
+
+      <button class="modal-close" aria-label="Tutup">
+        &times;
+      </button>
 
       <p class="eyebrow">ISTILAH LINGUISTIK</p>
+
       <h2>${escapeHTML(term.target)}</h2>
       <p class="english">${escapeHTML(term.source)}</p>
 
       <hr>
 
       <h4>Definisi</h4>
-      <p>${escapeHTML(term.definition)}</p>
+      ${bilingualText(term.definition, translation.definition)}
 
       <h4>Konteks Penggunaan</h4>
-      <p>${escapeHTML(term.context)}</p>
+      ${bilingualText(term.context, translation.context)}
 
       <h4>Contoh Ayat</h4>
-      <p>${escapeHTML(term.example)}</p>
+      ${bilingualText(term.example, translation.example)}
+
     </div>
   `;
 
@@ -101,17 +141,6 @@ function showDetails(term) {
   modal.addEventListener("click", event => {
     if (event.target === modal) modal.remove();
   });
-}
-
-// Lindungi paparan daripada kandungan HTML
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
 }
 
 // Fungsi carian
