@@ -481,3 +481,17 @@ footer small {
     font-size: 23px;
   }
 }
+/* Terjemahan Bahasa Inggeris */
+.translation-en {
+  font-style: italic;
+  color: #718096;
+  margin-top: -8px;
+  line-height: 1.7;
+  font-size: 0.94em;
+}
+
+.modal-content .translation-en {
+  padding-left: 12px;
+  border-left: 2px solid #dce6f2;
+}
+
