@@ -33,11 +33,10 @@ function bilingualText(malay, english) {
   return `
     <p>${escapeHTML(malay)}</p>
     <p class="translation-en">
-      ${escapeHTML(english || "English translation unavailable.")}
+      <em>${escapeHTML(english || "Terjemahan belum tersedia.")}</em>
     </p>
   `;
 }
-
 // Paparkan senarai istilah
 function displayTerms() {
   const keyword = searchInput.value.toLowerCase().trim();
